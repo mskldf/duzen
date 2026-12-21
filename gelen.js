@@ -6,7 +6,7 @@
   const L = D.L, esc = D.esc;
   const PAYLASIM = 'duzen-paylasim', FOTO_ONBELLEK = 'duzen-foto-1';
   const YERLER = [
-    ['saatler', 'Saatler'], ['ilan', 'İlan defteri'], ['fiyat', 'Fiyat takibi'], ['proje', 'Proje notu'], ['is', 'İş'], ['diger', 'Diğer'],
+    ['saatler', 'Saatler'], ['ilan', 'İlan defteri'], ['fiyat', 'Fiyat takibi'], ['proje', 'Proje notu'], ['fikir', 'Proje fikri'], ['is', 'İş'], ['diger', 'Diğer'],
   ];
   const yerAdi = k => (YERLER.find(y => y[0] === k) || [k, k])[1];
   let bekleyenler = [];      // cihazda bekleyen paylaşımlar
@@ -156,6 +156,7 @@
       '</article>';
   }
 
+  D.gelenEkle = ogeEkle;   // Sıradakiler'deki fikir kutusu da buradan yazar
   D.gorunum('gelen', gorunum, 'daha');
   D.panel({ ad: 'Gelen kutusu', href: '#gelen', ikon: 'gelen', aciklama: 'Telefondan paylaştıkların, kısa notlar', sira: 50 });
   D.kart('bugun-ust', () => {

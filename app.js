@@ -92,6 +92,7 @@
     ayar: 'M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1',
     yenile: 'M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5',
     indir: 'M12 4v11M7 10l5 5l5-5M5 20h14',
+    sira: 'M4 6h10M4 12h10M4 18h6M18 5v14M15 16l3 3l3-3',
     para: 'M3 6.5h18v11H3zM14.5 12a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0zM6.5 9.5v5M17.5 9.5v5',
     ok: 'M9 6l6 6l-6 6',
     daha3: 'M6 12h.01M12 12h.01M18 12h.01',
@@ -643,7 +644,7 @@
     const bul = ad => { let g = gruplar.find(x => x.ad === ad); if (!g) { g = { ad, p: [] }; gruplar.push(g); } return g; };
     for (const p of pler) bul(p.meta.durum === 'bitti' ? 'Bitenler' : (p.meta.donem || 'Dönemsiz')).p.push(p);
     gruplar.sort((a, b) => (a.ad === 'Bitenler') - (b.ad === 'Bitenler'));
-    const ust = '<div class="defter-ust"><a class="sekme-bag' + (secili === 'plan' ? ' secili' : '') + '" href="#defter/plan">Düzen planı</a>' +
+    const ust = '<div class="defter-ust"><a class="sekme-bag" href="#siradakiler">Sıradakiler</a><a class="sekme-bag' + (secili === 'plan' ? ' secili' : '') + '" href="#defter/plan">Düzen planı</a>' +
       '<a class="sekme-bag' + (secili === 'havuz' ? ' secili' : '') + '" href="#defter/havuz">Havuz 2027</a></div>';
     return ust + gruplar.map(g => '<section class="grup"><h2>' + esc(g.ad) + '</h2><ul class="liste">' + g.p.map(p =>
       '<li><a class="satir-bag' + (p.slug === secili ? ' secili' : '') + '" href="#defter/' + esc(p.slug) + '">' +

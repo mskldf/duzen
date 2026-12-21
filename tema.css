@@ -125,3 +125,16 @@ dialog::backdrop { background: rgba(5, 5, 12, 0.6); -webkit-backdrop-filter: blu
   .sekmeler a { border-radius: 12px; margin: 0 10px; }
   .sekmeler a[aria-current="page"] { background: var(--vurgu-hafif); box-shadow: none; }
 }
+
+/* sıradakiler: cam kartlar, sürenler parlar, kilitliler kesikli, büyüklük renkli */
+.sira-kart {
+  border-radius: var(--yaricap); border-color: var(--ayrac); background: var(--yuzey);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+.sira-kart.suruyor { border-color: rgba(182, 156, 255, 0.45); box-shadow: 0 0 0 1px rgba(182, 156, 255, 0.25), 0 10px 34px rgba(124, 92, 255, 0.2); }
+.sira-kart.suruyor .sira-no { background: var(--gradyan); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sira-kart.kilitli { border-style: dashed; border-color: rgba(255, 123, 138, 0.35); }
+.sira-boy { border-radius: 999px; border-color: var(--ayrac); background: rgba(255, 255, 255, 0.05); }
+.sira-boy.boy-küçük { color: var(--vurgu-2); border-color: rgba(94, 234, 212, 0.35); }
+.sira-boy.boy-orta { color: var(--vurgu); border-color: rgba(182, 156, 255, 0.4); }
+.sira-boy.boy-büyük { color: #f9a8d4; border-color: rgba(249, 168, 212, 0.4); }
