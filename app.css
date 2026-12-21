@@ -100,7 +100,7 @@ small { display: block; color: var(--soluk); font-size: 14px; line-height: 1.45;
 main {
   padding: 20px max(16px, env(safe-area-inset-right, 0px)) calc(var(--alt-bar) + 40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
 }
-.gun, .is, .koc, .daha, .diziler, .kilavuz { max-width: 760px; }
+.gun, .is, .koc, .daha, .diziler, .kilavuz, .siradakiler { max-width: 760px; }
 
 /* ---------- tipografi ---------- */
 h1 { font-family: var(--f-baslik); font-weight: 600; font-size: 40px; line-height: 1.05; margin: 0; text-wrap: balance; }
@@ -729,3 +729,23 @@ details.alan > summary { color: var(--vurgu); cursor: pointer; min-height: 32px;
   70% { opacity: 1; }
   100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 140px)) rotate(var(--d)) scale(1); }
 }
+
+/* ---------- sıradakiler ---------- */
+.sira-filtre { margin: 12px 0 4px; }
+.sira-filtre .cip { text-decoration: none; display: inline-flex; align-items: center; }
+.sira-liste { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.sira-kart { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 12px 14px; border: 1px solid var(--cerceve); border-radius: 4px; background: var(--yuzey); }
+.sira-no { font-family: var(--f-baslik); font-weight: 600; font-size: 24px; line-height: 1.1; color: var(--soluk); text-align: center; }
+.sira-govde { min-width: 0; }
+.sira-baslik { font-weight: 600; font-size: 17px; color: var(--yazi); text-decoration: none; }
+.sira-etiketler { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px; font-size: 13px; color: var(--soluk); }
+.sira-boy { border: 1px solid var(--cerceve); border-radius: 3px; padding: 1px 7px; color: var(--yazi); }
+.sira-adim, .sira-bag { margin: 6px 0 0; font-size: 14px; line-height: 1.4; }
+.sira-adim span, .sira-bag span { display: inline-block; margin-right: 4px; font-size: 12px; color: var(--soluk); text-transform: uppercase; letter-spacing: 0.04em; }
+.sira-bag a { color: var(--yazi); }
+.sira-bag.once a { color: var(--gecikme); }
+.sira-bag.kosul { color: var(--soluk); }
+.sira-kart.kilitli .sira-baslik { opacity: 0.85; }
+.sira-rafta { margin-top: 22px; }
+.sira-rafta summary { cursor: pointer; color: var(--soluk); font-family: var(--f-baslik); font-size: 18px; min-height: 40px; display: flex; align-items: center; }
+.sira-rafta .sira-liste { opacity: 0.7; }

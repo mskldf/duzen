@@ -13,7 +13,7 @@ Bu depo sadece uygulamanın kodu. Veriler özel depoda durur ve her cihazda o ci
 - `index.html`, `app.css`, `app.js`: uygulama
 - `tema.css`: renkler ve görünüm (şu an "Gece ışığı"); başka tema için sadece bu dosya değişir
 - `lib.js`: tarih, plan, uyku hedefi, hız ve para hesapları
-- Bölümler (app.js'e modül olarak bağlanır): `odak.js` (odak modu), `oneri.js` (koç önerileri), `qr.js` (anahtarı QR ile aktarma), `gelen.js` (gelen kutusu), `saatler.js`, `muzik.js`, `izleme.js` (dizi ve film), `para.js` (varlıklar, borçlar, net değer), `kilavuz.js`
+- Bölümler (app.js'e modül olarak bağlanır): `odak.js` (odak modu), `oneri.js` (koç önerileri), `qr.js` (anahtarı QR ile aktarma), `gelen.js` (gelen kutusu), `siradakiler.js` (Havuz 2027 sırası, bağımlılıklar, proje fikri), `saatler.js`, `muzik.js`, `izleme.js` (dizi ve film), `para.js` (varlıklar, borçlar, net değer), `kilavuz.js`
 - `sw.js`: çevrimdışı açılış için önbellek
 - `film.html`, `film.css`, `film.js`: Film defteri (Letterboxd paneli); veriyi `duzen-veri/film/veri.json`'dan okur
 - `vendor/marked.min.js` (MIT) ve `fonts/` (Barlow Condensed, IBM Plex Sans, IBM Plex Mono, Big Shoulders Display; OFL)
