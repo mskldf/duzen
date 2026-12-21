@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="kapat"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/kisayol_kapat"
+        android:shortcutLongLabel="@string/kisayol_kapat">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.github.mskldf.duzen"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:data="https://mskldf.github.io/duzen/?kapat#bugun" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="album"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/kisayol_album"
+        android:shortcutLongLabel="@string/kisayol_album_uzun">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.github.mskldf.duzen"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:data="https://mskldf.github.io/duzen/?album#bugun" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="film"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/kisayol_film"
+        android:shortcutLongLabel="@string/kisayol_film_uzun">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.github.mskldf.duzen"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:data="https://mskldf.github.io/duzen/?film#bugun" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="gorev"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/kisayol_gorev"
+        android:shortcutLongLabel="@string/kisayol_gorev_uzun">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.github.mskldf.duzen"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:data="https://mskldf.github.io/duzen/?gorev#is" />
+    </shortcut>
+</shortcuts>

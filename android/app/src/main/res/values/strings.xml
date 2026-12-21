@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Düzen</string>
+    <string name="startUrl">https://mskldf.github.io/duzen/#bugun</string>
+    <string name="assetStatements" translatable="false">
+        [{ \"relation\": [\"delegate_permission/common.handle_all_urls\"],
+           \"target\": {\"namespace\": \"web\", \"site\": \"https://mskldf.github.io\"} }]
+    </string>
+    <string name="shareTarget" translatable="false">
+        {\"action\": \"https://mskldf.github.io/duzen/paylas\",
+         \"method\": \"POST\",
+         \"enctype\": \"multipart/form-data\",
+         \"params\": {\"title\": \"baslik\", \"text\": \"metin\", \"url\": \"url\",
+                    \"files\": [{\"name\": \"dosya\", \"accept\": [\"image/*\"]}]}}
+    </string>
+    <string name="kisayol_kapat">Günü kapat</string>
+    <string name="kisayol_album">Albüm</string>
+    <string name="kisayol_album_uzun">Albüm dinledim</string>
+    <string name="kisayol_film">Film</string>
+    <string name="kisayol_film_uzun">Film izledim</string>
+    <string name="kisayol_gorev">Görev</string>
+    <string name="kisayol_gorev_uzun">Görev ekle</string>
+</resources>
