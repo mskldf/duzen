@@ -311,8 +311,9 @@
       (o.alt ? '<span class="kutucuk-alt">' + esc(o.alt) + '</span>' : '') +
       (o.eylem ? '<span class="kutucuk-eylem">' + esc(o.eylem) + '</span>' : '');
     const sinif = 'kutucuk' + (o.vurgu ? ' vurgu' : '') + (o.sinif ? ' ' + o.sinif : '');
-    return o.href ? '<a class="' + sinif + '" href="' + esc(o.href) + '">' + ic + '</a>'
-      : '<button type="button" class="' + sinif + '" ' + (o.attrs || '') + '>' + ic + '</button>';
+    const renk = ' data-renk="' + esc(o.renk || o.ikon || '') + '"';   // tema her türe kendi rengini verir
+    return o.href ? '<a class="' + sinif + '"' + renk + ' href="' + esc(o.href) + '">' + ic + '</a>'
+      : '<button type="button" class="' + sinif + '"' + renk + ' ' + (o.attrs || '') + '>' + ic + '</button>';
   }
   function kutucuklar(simdi) {
     return kutucukUreticiler.slice().sort((a, b) => a.sira - b.sira)
@@ -531,6 +532,56 @@
       '<ul class="hizli-liste">' + eksik.map(e => hizliSatir(e, kapanis)).join('') + '</ul></section>';
   }
 
+  function selam(simdi) {
+    const s = simdi.getHours();
+    return (s >= 5 && s < 11 ? 'Günaydın' : s >= 11 && s < 17 ? 'İyi günler' : s >= 17 && s < 22 ? 'İyi akşamlar' : 'İyi geceler') + ', Emir';
+  }
+
+  // Son 7 gün: uyku, sabah bloğu ve okuma için günlük noktalar ve kesintisiz seri
+  const ALISKANLIKLAR = [
+    { tur: 'uyku', ad: 'Uyku hedefte', ikon: 'ay' },
+    { tur: 'sabah_blogu', ad: 'Sabah bloğu', ikon: 'odak' },
+    { tur: 'okuma', ad: 'Okuma', ikon: 'defter' },
+  ];
+  function aliskanlikSeridi(simdi, hm) {
+    const ks = kayitlar(), isk = iskelet();
+    if (!ks.length) return '';
+    const kapanis = L.kapanisGunu(simdi);
+    const uykuH = iso => L.uykuHedefi(isk, iso);
+    const DURUM = { evet: 'yapıldı', hayir: 'yapılmadı', bos: 'girilmedi', muaf: 'sayılmaz' };
+    const satirlar = ALISKANLIKLAR.map(a => {
+      const son = a.tur === 'okuma' ? L.gunEkle(kapanis, -1) : kapanis;   // okuma gecenin tarihini taşır
+      let noktalar = '';
+      for (let i = 6; i >= 0; i--) {
+        const d = L.gunEkle(son, -i), s = L.aliskanlikGunu(ks, a.tur, L.isoTarih(d), uykuH, hm.haric);
+        noktalar += '<i class="nokta-' + s + (i === 0 ? ' son' : '') + '" title="' + esc(L.kisaTarih(d) + ': ' + DURUM[s]) + '"></i>';
+      }
+      const n = L.aliskanlikSerisi(ks, a.tur, kapanis, uykuH, hm.haric);
+      return '<li class="aliskanlik" data-renk="' + a.tur + '">' + ikon(a.ikon) + '<span class="aliskanlik-ad">' + esc(a.ad) + '</span>' +
+        '<span class="aliskanlik-noktalar" aria-hidden="true">' + noktalar + '</span>' +
+        '<span class="aliskanlik-seri' + (n >= 3 ? ' sicak' : '') + '" title="Kesintisiz seri">' + (n ? n + ' gün' : '–') + '</span></li>';
+    }).join('');
+    return '<section class="kart aliskanliklar" aria-label="Son 7 gün"><div class="kart-ust"><h2>Son 7 gün</h2><span class="not">seri</span></div>' +
+      '<ul class="aliskanlik-liste">' + satirlar + '</ul></section>';
+  }
+
+  // Bütün girdiler tamamlanınca kısa bir kutlama
+  function kutla() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const k = document.createElement('div');
+    k.className = 'kutlama'; k.setAttribute('aria-hidden', 'true');
+    const RENK = ['var(--r-muzik)', 'var(--r-dizi)', 'var(--r-film)', 'var(--r-gorev)', 'var(--r-girdi)', 'var(--vurgu)'];
+    for (let i = 0; i < 36; i++) {
+      const p = document.createElement('i');
+      const aci = Math.random() * Math.PI * 2, uz = 90 + Math.random() * 160;
+      p.style.cssText = '--x:' + Math.round(Math.cos(aci) * uz) + 'px;--y:' + Math.round(Math.sin(aci) * uz - 60) + 'px;--d:' + Math.round(Math.random() * 360) + 'deg;' +
+        'background:' + RENK[i % RENK.length] + ';animation-delay:' + Math.round(Math.random() * 120) + 'ms';
+      k.appendChild(p);
+    }
+    document.body.appendChild(k);
+    setTimeout(() => k.remove(), 1600);
+  }
+
   // Tek dokunuş: uyku hedefte, sabah bloğu yapıldı (konu plandan), dün gece okundu
   async function hizliKaydet(tur, t) {
     const k = { t, tur, kaynak: 'uygulama' };
@@ -553,10 +604,11 @@
     const bugun = L.sadeceGun(simdi);
     const tumGun = takvimGunu(bugun).tumGun;
     return '<article class="gun">' +
-      '<header class="gun-bas"><h1>Bugün</h1><p class="gun-tarih">' + esc(L.tarihYazi(bugun)) + '</p>' + havaSatiri(bugun, false) +
+      '<header class="gun-bas"><p class="selam">' + selam(simdi) + '</p><h1>Bugün</h1><p class="gun-tarih">' + esc(L.tarihYazi(bugun)) + '</p>' + havaSatiri(bugun, false) +
       (tumGun.length ? '<p class="tum-gun">' + tumGun.map(e => '<span>' + esc(e.baslik) + '</span>').join('') + '</p>' : '') + '</header>' +
       simdiKarti(simdi, hm) +
       gunuKapatKarti(simdi) +
+      aliskanlikSeridi(simdi, hm) +
       '<section class="kutucuklar" aria-label="Hızlı işler">' + kutucuklar(simdi) + '</section>' +
       ekKartlar('bugun-ust', simdi) +
       (yarin ? yarinBolumu(simdi) : '') +
@@ -1098,9 +1150,12 @@
       e.preventDefault();
       if (!durum.anahtar) { ayarAc(); return; }
       let k = null;
+      const satir = t.closest('.hizli-satir');
+      if (satir) satir.classList.add('isaretlendi');   // kayıt sürerken işaret hemen dolsun
       islemle(t, async () => { k = await hizliKaydet(t.dataset.hizli, t.dataset.tarih); return !!k; }).then(ok => {
-        if (!ok || !k) return;
+        if (!ok || !k) { if (satir) satir.classList.remove('isaretlendi'); return; }
         const kalan = kapanisEksikleri(new Date()).eksik.length;
+        if (!kalan) kutla();
         tost(GIRDI_ADI[k.tur] + ': ' + girdiOzeti(k) + (kalan ? '' : ' · girdiler tamam'), false,
           { ad: 'Geri al', fn: () => islemle(null, async () => { await kayitSil(k); return true; }, 'Geri alındı') });
       });
