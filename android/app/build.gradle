@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.github.mskldf.duzen'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.mskldf.duzen'
+        minSdk 24
+        targetSdk 34
+        versionCode((System.getenv('SURUM_KODU') ?: '1') as int)
+        versionName System.getenv('SURUM_ADI') ?: '1.0'
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('APK_KEYSTORE') ?: 'yok.jks')
+            storePassword System.getenv('APK_KEYSTORE_SIFRE')
+            keyAlias 'duzen'
+            keyPassword System.getenv('APK_KEYSTORE_SIFRE')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}
