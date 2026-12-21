@@ -4,11 +4,10 @@ name: APK
 # Kabuk sadece https://mskldf.github.io/duzen/ adresini açar; uygulama güncellemeleri
 # siteden gelir, APK'yı yeniden kurmak gerekmez.
 
+# Sadece elle çalışır (Actions → APK → Run workflow): imza sırları yokken her derleme
+# yeni anahtar ürettiği için kendiliğinden derleme yapılmaz.
 on:
   workflow_dispatch:
-  push:
-    branches: [main, 'claude/**']
-    paths: ['android/**', '.github/workflows/apk.yml']
 
 permissions:
   contents: write
