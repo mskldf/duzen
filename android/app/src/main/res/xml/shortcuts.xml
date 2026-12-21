@@ -9,7 +9,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetPackage="io.github.mskldf.duzen"
-            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:targetClass="io.github.mskldf.duzen.AnaEkran"
             android:data="https://mskldf.github.io/duzen/?kapat#bugun" />
     </shortcut>
     <shortcut
@@ -21,7 +21,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetPackage="io.github.mskldf.duzen"
-            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:targetClass="io.github.mskldf.duzen.AnaEkran"
             android:data="https://mskldf.github.io/duzen/?album#bugun" />
     </shortcut>
     <shortcut
@@ -33,7 +33,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetPackage="io.github.mskldf.duzen"
-            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:targetClass="io.github.mskldf.duzen.AnaEkran"
             android:data="https://mskldf.github.io/duzen/?film#bugun" />
     </shortcut>
     <shortcut
@@ -45,7 +45,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetPackage="io.github.mskldf.duzen"
-            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:targetClass="io.github.mskldf.duzen.AnaEkran"
             android:data="https://mskldf.github.io/duzen/?gorev#is" />
     </shortcut>
 </shortcuts>
