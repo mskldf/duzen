@@ -1,0 +1,127 @@
+/* Düzen teması: Gece ışığı. Koyu zemin, renkli parıltı, cam kartlar.
+   app.css düzeni ve bileşenleri kurar; bu dosya sadece görünümü verir. Başka tema için bu dosyayı değiştirmek yeter. */
+:root {
+  --zemin: #0a0b14;
+  --zemin-koyu: #07080f;
+  --kagit: #161829;
+  --cizgi: transparent;
+  --ayrac: rgba(255, 255, 255, 0.08);
+  --cerceve: rgba(255, 255, 255, 0.14);
+  --yazi: #f3f1ff;
+  --soluk: #a6a5c4;
+  --vurgu: #b69cff;
+  --vurgu-2: #5eead4;
+  --vurgu-uzeri: #140b2e;
+  --gecikme: #ff7b8a;
+  --tamam: #5eead4;
+  --yuzey: rgba(255, 255, 255, 0.045);
+  --yuzey-2: rgba(255, 255, 255, 0.05);
+  --vurgu-hafif: rgba(182, 156, 255, 0.1);
+  --vurgu-basili: rgba(182, 156, 255, 0.18);
+  --gradyan: linear-gradient(100deg, #b69cff, #5eead4);
+  --yaricap: 18px;
+}
+
+body {
+  background:
+    radial-gradient(70% 45% at 0% 0%, rgba(124, 92, 255, 0.32), transparent 70%),
+    radial-gradient(55% 38% at 100% 18%, rgba(20, 184, 166, 0.2), transparent 70%),
+    radial-gradient(70% 45% at 50% 105%, rgba(236, 72, 153, 0.16), transparent 70%),
+    var(--zemin);
+  background-attachment: fixed;
+}
+a { text-decoration-color: var(--vurgu); }
+
+/* üst */
+.ust { background: rgba(10, 11, 20, 0.62); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom-color: var(--ayrac); }
+.marka { background: var(--gradyan); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ikon-dugme { border-radius: 12px; }
+
+/* başlıklar */
+.gun-bas h1, main > article > h1, .bolum-bas h1 {
+  background: linear-gradient(100deg, #fff 35%, #c9b8ff 70%, #5eead4);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.gun-bas h1 { font-size: 60px; }
+.gun-tarih { color: #c9c2ec; }
+h2 { border-bottom-color: var(--ayrac); }
+
+/* kartlar */
+.kart, .kutucuk, .olcu, .saat-kart, .kutu, .kutu-yuva, .takip-kutu {
+  border-radius: var(--yaricap); border-color: var(--ayrac); background: var(--yuzey);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+.kart-vurgu { border-color: rgba(182, 156, 255, 0.55); box-shadow: 0 0 0 1px rgba(182, 156, 255, 0.35), 0 10px 40px rgba(124, 92, 255, 0.25); }
+.simdi-kart { border: 0; background: linear-gradient(135deg, rgba(124, 92, 255, 0.42), rgba(20, 184, 166, 0.2)); }
+.simdi-etiket { color: #d6ccff; }
+.simdi-is { font-size: 28px; }
+.simdi-ek { border-top-color: rgba(255, 255, 255, 0.12); }
+.cubuk { border-radius: 999px; overflow: hidden; border-color: var(--ayrac); }
+.cubuk-dolu { background: var(--gradyan); }
+
+/* günü kapat */
+.hizli-satir { border-radius: 16px; border-color: var(--ayrac); }
+.hizli-isaret { border-color: var(--vurgu-2); box-shadow: 0 0 12px rgba(94, 234, 212, 0.35); }
+.hizli-evet:hover .hizli-isaret, .hizli-evet:focus-visible .hizli-isaret { background: radial-gradient(circle, var(--vurgu-2) 0 5px, transparent 6px); }
+
+/* kutucuklar: her türün kendi rengi, köşede parıltı */
+.kutucuk { position: relative; overflow: hidden; min-height: 128px; transition: transform 0.15s ease, border-color 0.15s; }
+.kutucuk::after {
+  content: ""; position: absolute; right: -34px; top: -34px; width: 120px; height: 120px; border-radius: 50%;
+  background: var(--k, var(--vurgu)); opacity: 0.32; filter: blur(30px); pointer-events: none;
+}
+.kutucuk:hover { border-color: color-mix(in srgb, var(--k, var(--vurgu)) 60%, transparent); }
+.kutucuk:active { transform: scale(0.97); background: var(--yuzey); }
+.kutucuk-ust .ikon, .kutucuk-eylem { color: var(--k, var(--vurgu)); }
+.kutucuk.vurgu { border-color: var(--k, var(--vurgu)); box-shadow: 0 0 0 1px var(--k, var(--vurgu)), 0 8px 30px color-mix(in srgb, var(--k, var(--vurgu)) 25%, transparent); }
+.kutucuk.vurgu .kutucuk-eylem { background: var(--k, var(--vurgu)); color: var(--vurgu-uzeri); border-radius: 999px; padding: 4px 12px; }
+
+/* düğmeler */
+.dugme { border-radius: 999px; background: var(--gradyan); color: var(--vurgu-uzeri); box-shadow: 0 6px 20px rgba(124, 92, 255, 0.3); }
+.dugme.ikincil { background: transparent; box-shadow: none; }
+.metin-dugme { color: #c9b8ff; }
+.cip, .sekme-bag, .rozet, .hafta-gez a, .soluk-ok { border-radius: 999px; }
+.cip.secili, .sekme-bag.secili, .cip-vurgu { border-color: var(--vurgu); color: var(--vurgu); background: var(--vurgu-hafif); }
+.satir-bag { border-radius: 12px; }
+.satir-bag.secili { box-shadow: inset 3px 0 0 var(--vurgu); }
+
+/* defter antedi */
+.antet { border-radius: var(--yaricap); overflow: hidden; background: var(--ayrac); border-color: var(--ayrac); }
+.hucre { background: rgba(10, 11, 20, 0.7); }
+
+/* koç */
+.mini-sutun i { background: #4a4870; }
+.mini-sutun.bu i { background: var(--gradyan); }
+
+/* takvim etkinlikleri */
+.plan-satir.takvim::before { background: var(--vurgu-2); }
+.tum-gun span { border-color: var(--vurgu-2); }
+
+/* pencereler, bildirim */
+dialog { border-radius: 22px; border-color: var(--ayrac); background: #141626; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
+dialog::backdrop { background: rgba(5, 5, 12, 0.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.alan input, .alan select, .alan textarea { border-radius: 12px; background: rgba(255, 255, 255, 0.05); border-color: var(--ayrac); }
+.tost { border-radius: 999px; background: #f3f1ff; color: #120a2a; }
+.durum-cubugu { background: var(--vurgu-hafif); }
+
+/* alt menü: telefonda yüzen kapsül */
+@media (max-width: 899px) {
+  .sekmeler {
+    left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding-bottom: 0;
+    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px;
+    background: rgba(22, 24, 41, 0.78); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  }
+  .sekmeler a { height: 60px; }
+  main { padding-bottom: calc(var(--alt-bar) + 56px + env(safe-area-inset-bottom, 0px)); }
+  .tost { bottom: calc(var(--alt-bar) + 28px + env(safe-area-inset-bottom, 0px)); }
+}
+.sekmeler a { transition: color 0.15s; }
+.sekmeler a[aria-current="page"] { box-shadow: none; color: #fff; }
+.sekmeler a[aria-current="page"] svg { stroke: var(--vurgu); filter: drop-shadow(0 0 6px rgba(182, 156, 255, 0.8)); }
+@media (min-width: 900px) {
+  .sekmeler a { border-radius: 12px; margin: 0 10px; }
+  .sekmeler a[aria-current="page"] { background: var(--vurgu-hafif); box-shadow: none; }
+}

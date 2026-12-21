@@ -251,6 +251,30 @@
     return (haric || []).some(([a, b]) => iso >= a && iso <= b);
   }
 
+  // ---------- alışkanlık serileri ----------
+  // Bir günün durumu: 'evet' | 'hayir' | 'bos' (girilmemiş) | 'muaf' (tatil, hafta sonu sabah bloğu, sığmadı)
+  // Okuma girdisi gecenin tarihini taşır (dün gece okundu → dünün tarihi).
+  function aliskanlikGunu(kayitlar, tur, iso, uykuHFn, haric) {
+    if (haricMi(iso, haric)) return 'muaf';
+    if (tur === 'sabah_blogu') { const g = tarihAyristir(iso).getDay(); if (g === 0 || g === 6) return 'muaf'; }
+    const k = gunlukSon(kayitlar.filter(x => x.tur === tur && x.t === iso))[0];
+    if (!k) return tur === 'sabah_blogu' && gecKalkti(kayitlar, iso, uykuHFn(iso)) ? 'muaf' : 'bos';
+    if (tur === 'uyku') { const h = uykuDegerlendir(k, uykuHFn(iso)).hepsi; return h === true ? 'evet' : h === false ? 'hayir' : 'bos'; }
+    if (tur === 'sabah_blogu') return k.yapildi ? 'evet' : (k.sigmadi ? 'muaf' : 'hayir');
+    return k.yapildi === false ? 'hayir' : 'evet';
+  }
+  // Son kapanış gününden geriye kesintisiz 'evet' sayısı; henüz girilmemiş son gün seriyi bozmaz, muaf günler atlanır
+  function aliskanlikSerisi(kayitlar, tur, kapanis, uykuHFn, haric) {
+    let d = tur === 'okuma' ? gunEkle(kapanis, -1) : sadeceGun(kapanis), n = 0;
+    for (let i = 0; i < 400; i++, d = gunEkle(d, -1)) {
+      const s = aliskanlikGunu(kayitlar, tur, isoTarih(d), uykuHFn, haric);
+      if (s === 'evet') n++;
+      else if (s === 'muaf' || (s === 'bos' && i === 0)) continue;
+      else break;
+    }
+    return n;
+  }
+
   // Haftanın pazartesisi
   function haftaBasi(d) {
     const x = sadeceGun(d);
@@ -531,7 +555,7 @@
     GUN_KODLARI, GUN_ADLARI, AY_ADLARI, BIRIM, DURUM_ADI, HAVA,
     pad, isoTarih, sadeceGun, tarihAyristir, gunEkle, gunFarki, tarihYazi, kisaTarih, saatYazi, gunModu,
     onYaziAyristir, bolumler, bolumBul, ilkParagraf, basliksizGovde, projeOku, saatAnahtari, gunPlani,
-    jsonlOku, eksikGirdiler, haricMi, haftaBasi, kapanisGunu, okumaBloku, albumPlani, etkinGun, hiz, kalanGun, kalanYazi, gorevSirala,
+    jsonlOku, eksikGirdiler, aliskanlikGunu, aliskanlikSerisi, haricMi, haftaBasi, kapanisGunu, okumaBloku, albumPlani, etkinGun, hiz, kalanGun, kalanYazi, gorevSirala,
     isikGecMi, OLCULER, haftalikOlculer,
     dkAl, dkYazi, uykuHedefi, gunlukSon, gecKalkti, uykuSinirlari, uykuDegerlendir, uykuPlani, uykuHedefYazisi, ekTen,
     ONS_GRAM, PARA_BIRIMLERI, ALTIN_BIRIM, GUMUS_BIRIM, VARLIK_TURLERI, BORC_TURLERI, kurTry, varlikDegeri, hasGram, borcDegeri, paraOzeti, sonrakiOdeme,
