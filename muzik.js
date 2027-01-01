@@ -1,4 +1,4 @@
-/* Haftanın albümü: muzik/albumler.json'daki kuyruktan her pazartesi bir albüm; dinlenmeyen sonraki haftaya geçer.
+/* Haftanın albümü: muzik/albumler.json'daki kuyruktan her cumartesi bir albüm; dinlenmeyen sonraki haftaya geçer.
    "Dinledim" her zaman açık: albüm haftası gelmeden de, kuyruktaki herhangi bir albüm için de denebilir. */
 (window.DuzenModuller = window.DuzenModuller || []).push(function (D) {
   'use strict';
@@ -22,7 +22,7 @@
   // Dinledim'in hedefi: bu haftanın albümü; yoksa kuyruktaki ilk dinlenmemiş albüm (haftası gelmeden)
   function hedef(v, simdi) {
     const p = L.albumPlani(v, simdi);
-    const buHafta = L.isoTarih(L.haftaBasi(simdi));
+    const buHafta = L.isoTarih(L.albumHaftaBasi(simdi));
     const dinlenen = p.plan.filter(x => x.album.dinlendi && x.album.dinlendi >= buHafta).pop() || null;
     if (p.aktif) return { satir: p.aktif, dinlenen, durum: p.aktif.kacinci > 1 ? p.aktif.kacinci + '. hafta' : 'bu hafta' };
     const sonraki = p.plan.find(x => !x.album.dinlendi) || null;
@@ -58,7 +58,7 @@
       '<button type="button" class="ikon-kucuk" data-album-sil="' + esc(x.album.id) + '" aria-label="Kuyruktan çıkar">✕</button></div></li>';
     return '<article class="muzik">' +
       '<header class="bolum-bas"><h1>Müzik</h1></header>' +
-      '<p class="not">Her pazartesi kuyruktaki sıradaki albüm gelir. Dinlemediğin albüm sonraki haftaya geçer. Haftası gelmeden dinlersen "Dinledim" de; sıradaki, ertesi pazartesi gelir. Kuyruk azalınca koç Pazar günü öneri getirir.</p>' +
+      '<p class="not">Her cumartesi kuyruktaki sıradaki albüm gelir. Dinlemediğin albüm sonraki haftaya geçer. Haftası gelmeden dinlersen "Dinledim" de; sıradaki, ertesi cumartesi gelir. Kuyruk azalınca koç Pazar günü öneri getirir.</p>' +
       '<section><h2>Kuyruk</h2>' + (sirada.length ? '<ol class="liste album-liste">' + sirada.map(satir).join('') + '</ol>' : '<p class="not">Kuyruk boş.</p>') + '</section>' +
       '<form class="kart" id="albumEkle"><h2>Albüm ekle</h2><div class="iki-alan"><label class="alan">Sanatçı<input name="sanatci" type="text" required></label>' +
       '<label class="alan">Albüm<input name="album" type="text" required></label></div><label class="alan">Yıl (isteğe bağlı)<input name="yil" type="number" inputmode="numeric" min="1900" max="2100"></label>' +
@@ -77,7 +77,7 @@
     return D.degistirVeYaz(YOL, eski => {
       const v = eski ? JSON.parse(eski) : {};
       v.albumler = v.albumler || [];
-      if (!v.baslangic) v.baslangic = L.isoTarih(L.haftaBasi(new Date()));
+      if (!v.baslangic) v.baslangic = L.isoTarih(L.albumHaftaBasi(new Date()));
       fn(v);
       v.guncelleme = L.isoTarih(new Date());
       return JSON.stringify(v, null, 2) + '\n';

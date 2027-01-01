@@ -281,6 +281,12 @@
     return gunEkle(x, -((x.getDay() + 6) % 7));
   }
 
+  // Albüm haftasının cumartesisi (iş dökümü ve değerlendirme pazartesiden sayar)
+  function albumHaftaBasi(d) {
+    const x = sadeceGun(d);
+    return gunEkle(x, -((x.getDay() + 1) % 7));
+  }
+
   // Gece yarısından sonra 04:00'e kadar hâlâ önceki gün sayılır (günü kapatırken)
   function kapanisGunu(simdi) {
     return simdi.getHours() < 4 ? gunEkle(simdi, -1) : sadeceGun(simdi);
@@ -291,21 +297,21 @@
     return (plan.bloklar || []).find(b => /okuma/i.test(b.is || '') && /^\d{1,2}:\d{2}-/.test(b.saat || '')) || null;
   }
 
-  // Haftanın albümü: sıradaki albüm bir önceki dinlendikten sonraki pazartesi başlar; dinlenmeyen albüm sonraki haftaya geçer.
-  // Albüm haftası gelmeden de dinlenebilir; o zaman sıradaki, dinlendiği haftanın ardından gelen pazartesi başlar.
+  // Haftanın albümü: sıradaki albüm bir önceki dinlendikten sonraki cumartesi başlar; dinlenmeyen albüm sonraki haftaya geçer.
+  // Albüm haftası gelmeden de dinlenebilir; o zaman sıradaki, dinlendiği haftanın ardından gelen cumartesi başlar.
   function albumPlani(veri, bugun) {
     const albumler = (veri && veri.albumler) || [];
-    const bas = haftaBasi(tarihAyristir((veri && veri.baslangic) || isoTarih(bugun)));
-    const buHafta = haftaBasi(bugun);
+    const bas = albumHaftaBasi(tarihAyristir((veri && veri.baslangic) || isoTarih(bugun)));
+    const buHafta = albumHaftaBasi(bugun);
     let hafta = bas, aktif = null;
     const plan = [];
     for (const a of albumler) {
       // Kuyruğa sonradan eklenen albüm eklendiği haftadan önce başlamış sayılmaz
-      if (a.eklendi) { const e = haftaBasi(tarihAyristir(a.eklendi)); if (e > hafta) hafta = e; }
+      if (a.eklendi) { const e = albumHaftaBasi(tarihAyristir(a.eklendi)); if (e > hafta) hafta = e; }
       const satir = { album: a, hafta: isoTarih(hafta) };
       if (a.dinlendi) {
         plan.push(satir);
-        hafta = gunEkle(haftaBasi(tarihAyristir(a.dinlendi)), 7);
+        hafta = gunEkle(albumHaftaBasi(tarihAyristir(a.dinlendi)), 7);
         continue;
       }
       if (!aktif) {
@@ -555,7 +561,7 @@
     GUN_KODLARI, GUN_ADLARI, AY_ADLARI, BIRIM, DURUM_ADI, HAVA,
     pad, isoTarih, sadeceGun, tarihAyristir, gunEkle, gunFarki, tarihYazi, kisaTarih, saatYazi, gunModu,
     onYaziAyristir, bolumler, bolumBul, ilkParagraf, basliksizGovde, projeOku, saatAnahtari, gunPlani,
-    jsonlOku, eksikGirdiler, aliskanlikGunu, aliskanlikSerisi, haricMi, haftaBasi, kapanisGunu, okumaBloku, albumPlani, etkinGun, hiz, kalanGun, kalanYazi, gorevSirala,
+    jsonlOku, eksikGirdiler, aliskanlikGunu, aliskanlikSerisi, haricMi, haftaBasi, albumHaftaBasi, kapanisGunu, okumaBloku, albumPlani, etkinGun, hiz, kalanGun, kalanYazi, gorevSirala,
     isikGecMi, OLCULER, haftalikOlculer,
     dkAl, dkYazi, uykuHedefi, gunlukSon, gecKalkti, uykuSinirlari, uykuDegerlendir, uykuPlani, uykuHedefYazisi, ekTen,
     ONS_GRAM, PARA_BIRIMLERI, ALTIN_BIRIM, GUMUS_BIRIM, VARLIK_TURLERI, BORC_TURLERI, kurTry, varlikDegeri, hasGram, borcDegeri, paraOzeti, sonrakiOdeme,
