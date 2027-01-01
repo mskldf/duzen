@@ -510,7 +510,7 @@
   function kapanisEksikleri(simdi) {
     const hm = (havuz() || {}).meta || {};
     const kapanis = L.kapanisGunu(simdi), kapIso = L.isoTarih(kapanis);
-    return { kapanis, kapIso, eksik: L.eksikGirdiler(kayitlar(), kapanis, hm.haric, L.uykuHedefi(iskelet(), kapIso)) };
+    return { kapanis, kapIso, eksik: L.eksikGirdiler(kayitlar(), kapanis, hm.haric, L.uykuHedefi(iskelet(), kapIso), !!L.sabahBlogu(iskelet(), kapanis)) };
   }
   function hizliSatir(e, kapanis) {
     let baslik, alt;
@@ -538,7 +538,7 @@
     return (s >= 5 && s < 11 ? 'Günaydın' : s >= 11 && s < 17 ? 'İyi günler' : s >= 17 && s < 22 ? 'İyi akşamlar' : 'İyi geceler') + ', Emir';
   }
 
-  // Son 7 gün: uyku, sabah bloğu ve okuma için günlük noktalar ve kesintisiz seri
+  // Son 7 gün: uyku, (planda varsa) sabah bloğu ve okuma için günlük noktalar ve kesintisiz seri
   const ALISKANLIKLAR = [
     { tur: 'uyku', ad: 'Uyku hedefte', ikon: 'ay' },
     { tur: 'sabah_blogu', ad: 'Sabah bloğu', ikon: 'odak' },
@@ -550,7 +550,8 @@
     const kapanis = L.kapanisGunu(simdi);
     const uykuH = iso => L.uykuHedefi(isk, iso);
     const DURUM = { evet: 'yapıldı', hayir: 'yapılmadı', bos: 'girilmedi', muaf: 'sayılmaz' };
-    const satirlar = ALISKANLIKLAR.map(a => {
+    const sabahVar = L.sabahPlanda(isk, kapanis);
+    const satirlar = ALISKANLIKLAR.filter(a => a.tur !== 'sabah_blogu' || sabahVar).map(a => {
       const son = a.tur === 'okuma' ? L.gunEkle(kapanis, -1) : kapanis;   // okuma gecenin tarihini taşır
       let noktalar = '';
       for (let i = 6; i >= 0; i--) {
@@ -810,7 +811,7 @@
     const olculer = L.haftalikOlculer(kay, simdi, {
       n: 8, haric: hv ? hv.meta.haric : [],
       uykuHedefi: t => L.uykuHedefi(iskel, t),
-    }).filter(o => o.veriVar);
+    }).filter(o => o.veriVar && (o.ad !== 'sabah' || L.sabahPlanda(iskel, simdi)));
     if (!olculer.length) return '<section><h2>Haftalar</h2><p class="not">Girdiler birikince her ölçü için haftalık grafik ve baseline burada çıkar.</p></section>';
     const fmt = v => String(Math.round(v * 10) / 10).replace('.', ',');
     const kisa = h => L.kisaTarih(L.tarihAyristir(h.bas));
@@ -963,7 +964,7 @@
   // ---------- günü kapat ----------
   // Sabah bloğunun konusu iskeletten: "Şirket prosedürleri (net ~35 dk)" -> "Şirket prosedürleri"
   function sabahKonusu(gun) {
-    const b = L.gunPlani(iskelet(), gun).bloklar.find(x => /^0?[4-9]:\d{2}-/.test(x.saat || ''));
+    const b = L.sabahBlogu(iskelet(), gun);
     return b ? String(b.is).replace(/\s*\([^)]*\)/g, '').replace(/:.*$/, '').trim() : '';
   }
 

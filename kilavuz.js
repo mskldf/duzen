@@ -11,7 +11,7 @@
       '## Bir gün',
       '- **Sabah:** Bugün\'e bak. En üstte şu anki ve sıradaki blok var. Altındaki **Günü kapat** kartında uykuyu ve dün geceki okumayı hemen işaretleyebilirsin.',
       '- **Gün içinde:** kutucuklara dokun. Albümü bitirince **Dinledim**, dizi bölümü bitince dizinin kutucuğu (**+1 bölüm**), film izleyince **Film izledim**. Yanlış dokunursan altta çıkan bildirimdeki **Geri al**.',
-      '- **Akşam 21:50:** telefona "Günü kapat" hatırlatması gelir. Bugün\'ün üstündeki **Günü kapat** kartında eksikler satır satır durur: **Uyku hedefte**, **Sabah bloğu yapıldı**, **Dün gece okudum**. Satıra dokunman yeter. "Hayır", saat ya da sayfa için satırın yanındaki **⋯**.',
+      '- **Akşam 21:50:** telefona "Günü kapat" hatırlatması gelir. Bugün\'ün üstündeki **Günü kapat** kartında eksikler satır satır durur: **Uyku hedefte**, **Sabah bloğu yapıldı** (planda varsa), **Dün gece okudum**. Satıra dokunman yeter. "Hayır", saat ya da sayfa için satırın yanındaki **⋯**.',
       '- **Uyku hedefi:** yatış 23:00\'ten, kalkış 07:00\'den önce; Cuma ve Cumartesi geceleri, Cumartesi ve Pazar sabahları bir saat geç. Daha erkeni de sayılır. 06:30\'dan sonra kalktığın gün saati girersen sabah bloğu sorulmaz; saat girmediysen ⋯ içinden **Bugün sığmadı** de.',
       '- **20:00\'den sonra** Bugün\'ün altında yarının planı çıkar.',
       '',

@@ -122,12 +122,13 @@
     return uyku;
   }
 
-  // Haftalık iskeletten bir günün planı
+  // Haftalık iskeletten bir günün planı; blokta baslangic ya da bitis varsa blok yalnız o tarihler arasında görünür
   function gunPlani(iskelet, tarih) {
     if (!iskelet) return { bloklar: [], uyku: null, serbest: null, kod: GUN_KODLARI[tarih.getDay()] };
     const kod = GUN_KODLARI[tarih.getDay()];
     const iso = isoTarih(tarih);
-    const bloklar = (iskelet.bloklar || []).filter(b => (b.gunler || []).includes(kod))
+    const bloklar = (iskelet.bloklar || [])
+      .filter(b => (b.gunler || []).includes(kod) && (!b.baslangic || b.baslangic <= iso) && (!b.bitis || iso <= b.bitis))
       .slice().sort((a, b) => saatAnahtari(a.saat) - saatAnahtari(b.saat));
     const uyku = uykuHedefi(iskelet, iso);
     // "ışıktan önceki 30 dk" gibi bloklar o günün ışık saatine göre gerçek saate çevrilir
@@ -140,6 +141,16 @@
     return { bloklar: cozulmus, uyku, serbest: iskelet.serbest_aksam || null, kod };
   }
 
+  // O günün sabah bloğu: iskelette 04:00–09:59 arasında başlayan saatli blok; yoksa null
+  function sabahBlogu(iskelet, tarih) {
+    return gunPlani(iskelet, tarih).bloklar.find(b => /^0?[4-9]:\d{2}-/.test(b.saat || '')) || null;
+  }
+  // Önümüzdeki yedi günün planında sabah bloğu var mı
+  function sabahPlanda(iskelet, tarih) {
+    for (let i = 0; i < 7; i++) if (sabahBlogu(iskelet, gunEkle(tarih, i))) return true;
+    return false;
+  }
+
   function jsonlOku(metin) {
     const out = [];
     for (const s of (metin || '').split(/\r?\n/)) {
@@ -150,10 +161,10 @@
     return out;
   }
 
-  // Bir günün eksik girdileri: o günün uykusu (dün geceki ışık, bu sabahki kalkış), hafta içi sabah bloğu
+  // Bir günün eksik girdileri: o günün uykusu (dün geceki ışık, bu sabahki kalkış), planda varsa hafta içi sabah bloğu
   // ve dün geceki okuma (okuma ışıktan önceki yarım saatte, günü kapattıktan sonra). Hariç günlerde (gezi, askerlik) hiçbiri.
   // Uyku hedefinde sabah bloğu için kalkış sınırı varsa, o saatten sonra kalkılan gün sabah bloğu beklenmez.
-  function eksikGirdiler(kayitlar, tarih, haric, uykuH) {
+  function eksikGirdiler(kayitlar, tarih, haric, uykuH, sabahVar) {
     const iso = isoTarih(tarih);
     const dun = isoTarih(gunEkle(tarih, -1));
     const var_ = (tur, t) => kayitlar.some(k => k.t === t && k.tur === tur);
@@ -161,7 +172,7 @@
     if (haricMi(iso, haric)) return eksik;
     if (!var_('uyku', iso)) eksik.push({ tur: 'uyku', t: iso });
     const g = tarih.getDay();
-    if (g >= 1 && g <= 5 && !gecKalkti(kayitlar, iso, uykuH) && !var_('sabah_blogu', iso)) eksik.push({ tur: 'sabah_blogu', t: iso });
+    if (sabahVar && g >= 1 && g <= 5 && !gecKalkti(kayitlar, iso, uykuH) && !var_('sabah_blogu', iso)) eksik.push({ tur: 'sabah_blogu', t: iso });
     if (!haricMi(dun, haric) && !var_('okuma', dun)) eksik.push({ tur: 'okuma', t: dun });
     return eksik;
   }
@@ -560,7 +571,7 @@
   return {
     GUN_KODLARI, GUN_ADLARI, AY_ADLARI, BIRIM, DURUM_ADI, HAVA,
     pad, isoTarih, sadeceGun, tarihAyristir, gunEkle, gunFarki, tarihYazi, kisaTarih, saatYazi, gunModu,
-    onYaziAyristir, bolumler, bolumBul, ilkParagraf, basliksizGovde, projeOku, saatAnahtari, gunPlani,
+    onYaziAyristir, bolumler, bolumBul, ilkParagraf, basliksizGovde, projeOku, saatAnahtari, gunPlani, sabahBlogu, sabahPlanda,
     jsonlOku, eksikGirdiler, aliskanlikGunu, aliskanlikSerisi, haricMi, haftaBasi, albumHaftaBasi, kapanisGunu, okumaBloku, albumPlani, etkinGun, hiz, kalanGun, kalanYazi, gorevSirala,
     isikGecMi, OLCULER, haftalikOlculer,
     dkAl, dkYazi, uykuHedefi, gunlukSon, gecKalkti, uykuSinirlari, uykuDegerlendir, uykuPlani, uykuHedefYazisi, ekTen,
